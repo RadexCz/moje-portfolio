@@ -1,62 +1,61 @@
-# Blok 1 – Konzolová aplikace (Python)
+# Praxe – Projekt: Přestavba pohonu lokomotivy PIKO 57014
 
-## Cíl
+## Co jsem se naučil
 
-Chtěl jsem vytvořit aplikaci, která mi pomůže sledovat, kolik jsem ten den vypil vody. Aplikace se ptá na počet sklenic, zapisuje záznamy do souboru a na konci ukáže celkový příjem a zhodnotí, jestli jsem splnil doporučený denní limit.
+V tomto projektu jsem řešil mechanickou rekonstrukci pohonu modelové lokomotivy PIKO 57014 pomocí 3D modelování (CAD), 3D tisku a zakázkové úpravy strojních dílů. Během práce jsem si v praxi ověřil několik klíčových věcí:
 
----
-
-## Postup
-
-Nejdřív jsem si nakreslil na papír, co aplikace má umět – přidat záznam, zobrazit historii a vymazat dnešní data. Pak jsem začal programovat postupně: nejdřív funkci pro přidávání záznamu, pak čtení ze souboru a nakonec výpočet součtu.
-
-Největší problém byl, když jsem zapomněl ošetřit případ, že soubor ještě neexistuje – program padal s `FileNotFoundError`. Vyřešil jsem to přes `try/except` a výchozí prázdný seznam.
-
-Průběžně jsem commitoval na GitHub s popisnými zprávami, abych se mohl vrátit k předchozí verzi, když jsem něco pokazil.
+- **Prostorové limity v miniaturní mechanice:** Návrh, který funguje na papíře nebo na obrazovce, může selhat kvůli jedinému milimetru, který chybí mezi převody, závažím a vnitřní stěnou karoserie.
+- **Iterativní vývoj (pokus–omyl v CADu):** Zjistil jsem, jak důležité je nejprve díly přesně zaměřit, vymodelovat a ověřit jejich kolize digitálně, než se pustím do samotného 3D tisku nebo nákupu součástek.
+- **Vlastnosti materiálů a přesné tolerance:** Naučil jsem se pracovat s přesnými rozměry hřídelí a otvorů (v řádu desetin milimetru) a pochopil jsem, kde jsou limity domácích úprav (vrtání, broušení kalené oceli) oproti zakázkové strojírenské výrobě.
+- **Konstrukce vlastního dvojkolí:** Pochopil jsem, že místo nákupu drahých či rozměrově nevyhovujících hotových dílů je někdy lepší zkonstruovat vlastní izolované dvojkolí přesně na míru novému převodu.
 
 ---
 
-## Výstupy
+## Postup hledání konstrukčního řešení
 
-- Soubory `main.py` a `uloziste.py` na GitHubu
-- Data se ukládají do `data/zaznamy.txt`
-- Ukázka výstupu aplikace:
+Konstrukce nového pohonu prošla čtyřmi vývojovými fázemi, během kterých jsem postupně řešil narážející prostorové a mechanické problémy:
 
-```
-=== Sledování pitného režimu ===
-1) Přidat záznam
-2) Zobrazit historii
-3) Konec
+### 1. fáze: Odhalená čelní ozubená kola
+Prvním nápadem bylo nahradit gumičku jednoduchou soustavou čelních ozubených kol, která by zůstala nezakrytovaná. Po rozkreslení a vymodelování jednotlivých součástek v CADu jsem ale zjistil, že takové řešení by vyžadovalo vytvoření složité soustavy samostatných držáků pro každou hřídel. Vymodelovat a přesně vytisknout takto členitý díl na 3D tiskárně by bylo velmi obtížné a nepřesné.
 
-Volba: 1
-Počet sklenic: 3
-Uloženo. Celkem dnes: 3 sklenice (0.75 l)
+### 2. fáze: Uzavřená převodová krabička
+Další variantou bylo nahradit soustavu jednotlivých držáků kompaktní uzavřenou krabičkou, ve které by byly všechny hřídele i ložiska pohromadě. Tím by se zajistila přesná osová vzdálenost kol a zvýšila celková spolehlivost.
 
-Volba: 2
---- Historie ---
-14:32  3 sklenice
-15:48  2 sklenice
-Celkem: 5 sklenic (1.25 l) — doporučeno: 8 sklenic (2 l)
-```
+Při usazování modelu do šasi lokomotivy se ale ukázal kritický nedostatek místa:
+- Gumička byla tenká a pružná, zatímco ozubená kola mají svou šířku a vyžadují přesnou rozteč.
+- Krabička i kola okamžitě kolidovaly s vnitřkem kapoty a se závažím umístěným v karoserii (na složitý držák nezbýval ani milimetr).
+- Zmenšit převody a zuby na absolutní minimum nepřipadalo v úvahu, protože by se plastové zuby při zátěži okamžitě ulomily.
 
----
+![3D návrh převodů a uložení motoru v CADu](img/02-cad-model.png)
 
-## Reflexe
+### 3. fáze: Přechod na šnekový převod
+Kvůli kritickému nedostatku prostoru jsem od čelních ozubených kol úplně ustoupil a rozhodl se sestrojit **šnekový převod**, který dokáže přenést výkon na mnohem menším prostoru.
 
-Aplikace funguje tak, jak jsem plánoval. Překvapilo mě, jak moc práce je jen ošetření špatných vstupů – myslel jsem, že to bude triviální, ale uživatel může zadat cokoli. Příště bych rovnou psal funkce kratší a více oddělené, protože funkce `zobraz_historii()` mi nakonec dělala víc věcí najednou a bylo těžší ji ladit. Verzování přes Git mi skutečně pomohlo – jednou jsem se vrátil o dva commity zpět, protože jsem rozbil načítání souboru.
+Zavedení šnekového pohonu si vyžádalo kompletní přepracování uložení motoru:
+- Šnekový převod mění směr přenosu síly o 90°, proto bylo nutné motor pootočit a umístit v rámu výrazně níže.
+- Musel jsem v CADu navrhnout nové lože (uchycení) motoru přesně na míru rámu lokomotivy a následně ho vytisknout na 3D tiskárně.
+- Zároveň bylo nutné přesně pohlídat výšku hřídele vůči ose dvojkolí a správný převodový poměr.
 
----
-
-## Teoretické pozadí (stručně)
-
-V projektu jsem pracoval s funkcemi, výjimkami (`try/except`) a se soubory. Datové struktury jsem použil hlavně seznam (list) pro historii záznamů a slovník (dict) pro jeden záznam s časem a hodnotou. Kód je rozdělený do dvou modulů – `main.py` řídí tok programu, `uloziste.py` se stará o čtení a zápis dat. Verzování jsem dělal přes Git a repozitář je na GitHubu.
-
-Podrobnější vysvětlení pojmů je v souboru `teorie.md`.
+### 4. fáze: Konstrukce vlastního izolovaného dvojkolí
+Původní plán počítal s nákupem hotového oboustranně izolovaného dvojkolí. Nakonec jsem se ale rozhodl toto dvojkolí nekupovat a **postavit si vlastní** přímo na míru mému převodu. Vlastní konstrukce mi umožní:
+- Přesně přizpůsobit rozchod kol a délku nápravy novému uložení v rámu.
+- Vyřešit elektrickou izolaci obou kol (pomocí izolačních vložek / dělené osy) tak, aby nebránila pevnému nalisování šnekového kola.
+- Zamezit jakémukoliv prokluzu mezi kolem, osou a ozubeným převodem.
 
 ---
 
-## Zdroje
+## Výběr komponent a řešení výrobních problémů
 
-- [https://docs.python.org/3/](https://docs.python.org/3/) – dokumentace Pythonu, hlavně sekce o souborech a výjimkách
-- [https://realpython.com/python-exceptions/](https://realpython.com/python-exceptions/) – článek o ošetření výjimek, pomohl mi pochopit rozdíl mezi `except Exception` a konkrétními typy
-- Ukázky z hodin – vzor pro strukturu modulu s funkcemi
+Na stránkách výrobce `ALtechnologies` jsem našel hotové převodovky i samostatné strojní díly. Celá převodovka by se ale do těsného rámu lokomotivy nevešla, proto jsem zakoupil pouze samostatný šnek a ozubené (šnekové) kolo.
+
+Při kompletaci jsem narazil na problém s průměry otvorů pro hřídele:
+
+1. **Úprava ozubeného kola:** Otvor v ozubeném kole šel bez problému převrtat vrtákem o průměru `1,5 mm`, aby šlo kolo přesně nalisovat na osu vlastního dvojkolí.
+2. **Problém se šnekem a hřídelí motoru:** Šnek měl menší vnitřní otvor, než byl průměr hřídele motoru. Převrtat ho na větší průměr ale nebylo možné, protože by po odvrtání zbyla stěna silná pouze `0,5 mm`, což by při záběru prasklo.
+3. **Limity úpravy hřídele:** Zbrousit samotnou hřídel motoru na menší průměr také nešlo, protože je vyrobena z **kalené oceli**, kterou v domácích podmínkách nelze přesně opracovat.
+
+### Finální řešení
+Spojil jsem se přímo s výrobcem `ALtechnologies` a domluvil zakázkovou výrobu šneku, který bude mít už z výroby přesný průměr otvoru odpovídající hřídeli motoru při zachování dostatečné tloušťky stěny.
+
+![Detail šneku a ozubeného kola](img/03-snek-prevod.jpg)
+
