@@ -8,7 +8,7 @@ Každý blok obsahuje:
   
 ## Přehled bloků
 
-## **Blok 1 – Python – konzolová aplikace**
+## **Blok 1 – Strojírenství – Přestavba pohonu lokomotivy PIKO 57014 **
   - [Praktická část](portfolio/blocks/blok-01.md)
   - [Teoretické pozadí](portfolio/teorie/teorie-01.md)
 
@@ -38,7 +38,7 @@ Každý blok obsahuje:
 
 ---
 
-Kamil Votýpka - TL
+Radek Žaloudek - L1.A Technické Lyceum SPŠ, SOŠ, SOU Hradební 1029 Hradec Králové
 
 [O mně](/about.md)
 
